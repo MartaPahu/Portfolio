@@ -7,7 +7,9 @@ import type {
   Service,
   Tool,
 } from '../types'
-// Añade la ruta base de la web (en local "/", publicada "/Portfolio/")
+
+// Añade la ruta base de la web (en local "/", publicada "/Portfolio/").
+// Las rutas se escriben SIN barra inicial: asset('projects/foto.png')
 const asset = (path: string): string => `${import.meta.env.BASE_URL}${path}`
 
 export const profile: Profile = {
@@ -16,11 +18,12 @@ export const profile: Profile = {
   headline: 'Comunicación, código y diseño',
   intro: 'Que se vea bien y funcione mejor.',
   bio: 'Soy diseñadora multimedia y trabajo entre el diseño editorial, la fotografía y el desarrollo. Me gusta que cada pieza tenga sentido de principio a fin. Busco proyectos donde diseño y código vayan de la mano.',
-  email: '[martaph96@mail.com]',
-  github: '[https://github.com/tu-usuario]',
+  email: 'martaph96@mail.com',
+  github: 'https://github.com/MartaPahu',
   linkedin: '[https://linkedin.com/in/tu-usuario]',
 }
 
+// (Ya no se usa: el menú vive ahora en navigation.ts. Se puede borrar.)
 export const navLinks: NavLink[] = [
   { label: 'Inicio', href: '#inicio' },
   { label: 'Qué hago', href: '#que-hago' },
@@ -50,7 +53,7 @@ export const projects: Project[] = [
       'Integración completa de front y back en un equipo de unas 8 personas',
     ],
     tag: 'Prácticas en Mercanza',
-    image: asset ('/projects/mzformacion.jpeg'),
+    image: asset('projects/mzformacion.jpeg'),
     color: 'citronella',
   },
   {
@@ -63,18 +66,20 @@ export const projects: Project[] = [
       'Manual de marca completo y web en desarrollo',
     ],
     tag: 'Proyecto de curso',
-    image: asset('/projects/escenasur.png'),
+    image: asset('projects/escenasur.png'),
     color: 'cuero',
   },
   {
     id: 3,
     title: 'Videoclub',
     category: 'Aplicación Web',
-    points: ['Recomienda una película dirigida por una mujer según tu estado de ánimo',
+    points: [
+      'Recomienda una película dirigida por una mujer según tu estado de ánimo',
       '20 películas de directoras españolas en 4 perfiles emocionales',
-      'Python + Flask, MySQL, TMDb y YouTube'],
+      'Python + Flask, MySQL, TMDb y YouTube',
+    ],
     tag: 'Full Stack',
-    image: asset('/projects/videoclub.png'),
+    image: asset('projects/videoclub.png'),
     color: 'crema',
   },
 ]
@@ -98,7 +103,7 @@ export const services: Service[] = [
 ]
 
 export const about: About = {
-  photo: asset('/about/marta.png'),
+  photo: asset('about/marta.png'),
   lines: [
     'Diseñadora multimedia.',
     'Programo lo que diseño.',
@@ -120,53 +125,76 @@ export const tools: Tool[] = [
   { id: 11, name: 'React', short: 'Re' },
   { id: 12, name: 'Python', short: 'Py' },
 ]
+
 export const examples: Example[] = [
+  // Vídeos
   {
     id: 1,
-    title: '[Título del ejemplo]',
-    tool: 'Illustrator',
-    caption: '[Qué técnica muestras]',
-    media: asset('examples/illustrator-1.gif'),
-    aspect: 'wide',
+    title: 'Granada 2031',
+    tool: 'Adobe Premiere',
+    caption:
+      'Para el diario Granada Hoy (Grupo Joly) · Montaje en vertical con motivo de la elección de Granada como caoital de la cultura para 2031.',
+    media: asset('examples/vertical-diario.mp4'),
+    sound: true,
+    poster: asset('examples/fotograma-1.png'),
+    aspect: 'vertical',
   },
   {
     id: 2,
-    title: '[Título del ejemplo]',
-    tool: 'Photoshop',
-    caption: '[Qué técnica muestras]',
-    media: asset('examples/photoshop-1.jpg'),
-    aspect: 'tall',
+    title: 'Horizontal a vertical',
+    tool: 'Adobe Premiere',
+    caption: 'Reencuadre a formato 9:16',
+    youtube: 'IM6OO3m1ks4',
   },
+  // Photoshop
   {
     id: 3,
-    title: '[Título del ejemplo]',
-    tool: 'Premiere',
-    caption: '[Qué técnica muestras]',
-    media: asset('examples/premiere-1.mp4'),
-    aspect: 'wide',
+    title: 'Copa del Mundo en Netflix',
+    tool: 'Adobe Photoshop',
+    caption: 'Montaje con el trofeo y el logotipo sobre fondo negro',
+    media: asset('examples/copa-del-mundo-netflix.jpg'),
+    aspect: 'auto',
   },
   {
     id: 4,
-    title: '[Título del ejemplo]',
-    tool: 'Canva',
-    caption: '[Qué técnica muestras]',
-    media: asset('examples/canva-1.jpg'),
-    aspect: 'square',
+    title: 'Betis vs Barça · Cartel',
+    tool: 'Adobe Photoshop',
+    caption: 'Cartel de partido de LaLiga',
+    media: asset('examples/cartel-betis-barca.jpg'),
+    aspect: 'auto',
   },
   {
     id: 5,
-    title: '[Título del ejemplo]',
-    tool: 'Illustrator',
-    caption: '[Qué técnica muestras]',
-    media: asset('examples/illustrator-2.jpg'),
-    aspect: 'square',
+    title: 'Betis vs Barça · Resultado',
+    tool: 'Adobe Photoshop',
+    caption: 'Gráfico de resultado final de partido',
+    media: asset('examples/resultado-betis-barca.jpg'),
+    aspect: 'auto',
   },
+  // InDesign
   {
     id: 6,
-    title: '[Título del ejemplo]',
-    tool: 'Photoshop',
-    caption: '[Qué técnica muestras]',
-    media: asset('examples/photoshop-2.gif'),
+    title: 'Logo en tote bag',
+    tool: 'Adobe InDesign',
+    caption: 'Mockup de logotipo sobre tote bag',
+    media: asset('examples/mockup-tote.jpg'),
     aspect: 'wide',
+  },
+  {
+    id: 7,
+    title: 'MStudio',
+    tool: 'Adobe InDesign',
+    caption: 'Logotipo de marca',
+    media: asset('examples/logo-mstudio.png'),
+    aspect: 'video',
+    fit: 'contain',
+  },
+  {
+    id: 8,
+    title: 'El Meridiano',
+    tool: 'Adobe InDesign',
+    caption: 'Portada de revista semanal',
+    media: asset('examples/portada-el-meridiano.jpg'),
+    aspect: 'a4',
   },
 ]

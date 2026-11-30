@@ -32,8 +32,23 @@ export interface Example {
   title: string
   tool: string // programa: escríbelo igual en todos los ejemplos para agruparlos
   caption: string // una línea sobre la técnica
-  media: string // imagen, GIF o vídeo (.mp4 / .webm)
-  aspect?: 'wide' | 'square' | 'tall' // forma del recuadro (opcional)
+  media?: string // imagen, GIF o vídeo propio (.mp4 / .webm). Con "youtube" o "facebook" no hace falta
+  aspect?: 'wide' | 'square' | 'tall' | 'video' | 'vertical' | 'a4' | 'auto' // forma del recuadro; auto = la de tu imagen, sin recortar (opcional)
+  fit?: 'cover' | 'contain' // cover recorta para rellenar; contain muestra la imagen entera sobre fondo blanco (para logos)
+  sound?: boolean // true = vídeo propio con sonido y controles, en vez de bucle mudo
+  youtube?: string // ID de un vídeo de YouTube (opcional)
+  facebook?: string // enlace de la publicación de Facebook (opcional)
+  poster?: string // tu propia portada para vídeos de YouTube, Facebook o propios (opcional)
+}
+
+// Un documento para leer en la web (brandbook, manual…)
+export interface Publication {
+  id: number
+  title: string
+  description: string // una frase para la tarjeta
+  pages: string[] // una imagen por página, en orden
+  cover?: string // portada (si no, se usa la primera página)
+  pdf?: string // ruta del PDF para el botón de descarga (opcional)
 }
 
 // La sección "Sobre mí": tu foto y un manifiesto en frases cortas
