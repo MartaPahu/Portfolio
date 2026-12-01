@@ -183,7 +183,7 @@ export const examples: Example[] = [
   {
     id: 8,
     title: 'El Meridiano',
-    tool: 'Adobe illustrator',
+    tool: 'Adobe Illustrator',
     caption: 'Portada de revista semanal',
     media: asset('examples/portada-el-meridiano.jpg'),
     aspect: 'a4',
