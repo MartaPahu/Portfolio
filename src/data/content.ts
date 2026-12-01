@@ -121,7 +121,7 @@ export const about: About = {
   quoteSource: 'La Agrado · Todo sobre mi madre',
   // La ficha de datos rápidos
   facts: [
-    { id: 1, label: 'Ciudad', value: 'Sevilla' },
+    { id: 1, label: 'Ubicación', value: 'Andalucía' },
     {
       id: 2,
       label: 'Idiomas',
