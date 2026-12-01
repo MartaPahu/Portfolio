@@ -1,32 +1,79 @@
-# React + TypeScript + Vite
+# Portfolio · Marta Patrón
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Portfolio personal de diseño multimedia, código y comunicación. Está hecho a mano con TypeScript para que se vea y funcione bien.
 
-Currently, two official plugins are available:
+🔗 **Web:** https://martapahu.github.io/Portfolio/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Qué incluye
 
-## React Compiler
+- **Portada** con marquesina, retícula que sigue al cursor y menú de tarjetas en móvil.
+- **Proyectos**, con una página por categoría (Código, Diseño, Fotografía, Copy).
+- **Galería de Diseño** con filtros por programa, vídeos (propios, YouTube y Facebook) e imágenes de formatos distintos.
+- **Visor de libro** para el manual de marca de Escena Sur: pasa página con efecto 3D o se desliza de arriba abajo. Funciona con teclado, clic, arrastre y miniaturas.
+- **Sobre mí** con una línea de tiempo de formación y cursos.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tecnologías
 
-## Expanding the Oxlint configuration
+| Para qué | Qué uso |
+| --- | --- |
+| Base | [Vite](https://vite.dev/) + [React](https://react.dev/) + TypeScript |
+| Estilos | [Tailwind CSS](https://tailwindcss.com/) v4 |
+| Animaciones | [Motion](https://motion.dev/) |
+| Rutas | React Router |
+| Publicación | GitHub Pages + GitHub Actions |
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Cómo ejecutarlo en local
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+Necesitas [Node.js](https://nodejs.org/) instalado.
+
+```bash
+npm install      # instala las dependencias
+npm run dev      # arranca la web en local
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Después abre la dirección que aparece en el terminal. Incluye `/Portfolio/` al final, porque la web está configurada para publicarse en esa ruta.
+
+Otros comandos:
+
+```bash
+npm run build    # genera la versión final en dist/
+npm run preview  # prueba esa versión final en local
+```
+
+## Estructura
+
+```
+public/            Imágenes, vídeos y páginas de los libros
+src/
+├─ components/     Piezas reutilizables (tarjetas, galería, visor de libro…)
+├─ pages/          Una por ruta (Diseño, categorías, 404…)
+├─ data/           Contenido de la web: content.ts y navigation.ts
+└─ types/          Tipos de TypeScript
+```
+
+## Cómo añadir contenido
+
+Todo el texto y los archivos se declaran en `src/data/content.ts`, sin tocar los componentes.
+
+- **Un ejemplo de diseño:** añade un objeto a `examples`.
+- **Un libro:** añade un ejemplo con el campo `book` y sube sus páginas a `public/publications/<nombre>/` como `page-01.jpg`, `page-02.jpg`…
+- **Una formación o curso:** añade un objeto a `education` o a `courses`.
+
+## Publicación
+
+Cada `push` a `main` ejecuta el workflow de `.github/workflows/deploy.yml`, que compila la web y la publica en GitHub Pages. El flujo copia `index.html` como `404.html` para que los enlaces directos a páginas internas funcionen.
+
+## Créditos
+
+- Componentes adaptados a TypeScript de [React Bits](https://reactbits.dev/): `Crosshair` y `CardNav`.
+- Tipografías: Archivo Black, DM Sans e Instrument Serif.
+
+## Aviso
+
+Algunas piezas se hicieron para terceros (medios de comunicación, marcas o clubes) o usan sus logotipos. Pertenecen a sus propietarios y se muestran solo como muestra de mi trabajo.
+
+## Contacto
+
+**Marta Patrón** · Diseñadora multimedia
+✉️ martaph96@mail.com · [GitHub](https://github.com/MartaPahu)
+<!-- [Añade tu LinkedIn cuando tengas la URL] -->
