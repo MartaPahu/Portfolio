@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { projects } from '../data/content'
 import ProjectCard from './ProjectCard'
 import Reveal from './Reveal'
@@ -22,6 +23,24 @@ function Projects() {
             </Reveal>
           ))}
         </div>
+
+        {/* Lleva a la página con las cuatro categorías */}
+        <Reveal>
+          <div className="mt-12 flex justify-center">
+            <Link
+              to="/proyectos"
+              className="group inline-flex items-center gap-3 rounded-full bg-citronella px-8 py-4 font-display text-sm uppercase text-negro transition-transform hover:scale-105"
+            >
+              Ver más proyectos
+              <span
+                aria-hidden="true"
+                className="text-xl transition-transform group-hover:translate-x-1"
+              >
+                →
+              </span>
+            </Link>
+          </div>
+        </Reveal>
       </div>
     </section>
   )

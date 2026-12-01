@@ -5,6 +5,7 @@ import type {
   Profile,
   Project,
   Service,
+  Study,
   Tool,
 } from '../types'
 
@@ -220,5 +221,53 @@ export const examples: Example[] = [
     caption: 'Gráfico de resultado final de partido',
     media: asset('examples/resultado-betis-barca.jpg'),
     aspect: 'auto',
+  },
+]
+// Del más reciente al más antiguo
+export const education: Study[] = [
+  {
+    id: 1,
+    title: 'Desarrollo de productos editoriales multimedia',
+    center: 'Alborán Formación',
+    years: '2026',
+  },
+  {
+    id: 2,
+    title: 'Grado Superior en Desarrollo de Aplicaciones Multiplataforma',
+    center: 'The Power Academy Madrid',
+    years: '2024 – 2026',
+  },
+  {
+    id: 3,
+    title: 'Máster en Desarrollo de Aplicaciones Web',
+    center: 'The Power Academy Madrid',
+    years: '2024',
+  },
+  {
+    id: 4,
+    title: 'Grado en Periodismo',
+    center: 'Universidad de Sevilla',
+    years: '2015 – 2020',
+  },
+]
+
+export const courses: Study[] = [
+  {
+    id: 1,
+    title: 'Google Prompting Essentials',
+    center: 'Google · Coursera',
+    years: '2026',
+  },
+  {
+    id: 2,
+    title: 'Google UX Design',
+    center: 'Google · Coursera',
+    years: '2026',
+  },
+{
+  id: 3,
+    title: 'Marketing Digital: Diseño Web, Herramientas, Estrategias y Gestión',
+    center: 'Adams formación',
+    years: '2026',
   },
 ]

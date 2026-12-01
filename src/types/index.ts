@@ -85,3 +85,11 @@ export interface Profile {
   github: string
   linkedin: string
 }
+export interface Study {
+  id: number
+  title: string
+  center: string
+  years: string
+  status?: 'en curso'
+  url?: string
+}
