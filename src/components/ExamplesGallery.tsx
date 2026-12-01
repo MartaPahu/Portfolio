@@ -1,13 +1,17 @@
 import { useState } from 'react'
+import { AnimatePresence } from 'motion/react'
 import { examples } from '../data/content'
+import type { Example } from '../types'
 import ExampleCard from './ExampleCard'
+import PublicationReader from './PublicationReader'
 import Reveal from './Reveal'
 
 const ALL = 'Todo'
 
 function ExamplesGallery() {
-  // La "memoria" de la galería: ¿qué filtro está activo?
+  // La "memoria" de la galería: ¿qué filtro está activo? ¿qué libro está abierto?
   const [active, setActive] = useState(ALL)
+  const [reading, setReading] = useState<Example | null>(null)
 
   // Los programas, sin repetir y en el orden en que aparecen
   const tools = [...new Set(examples.map((example) => example.tool))]
@@ -57,10 +61,24 @@ function ExamplesGallery() {
             delay={(index % 3) * 0.1}
             className="mb-10 break-inside-avoid"
           >
-            <ExampleCard example={example} />
+            <ExampleCard example={example} onOpenBook={setReading} />
           </Reveal>
         ))}
       </div>
+
+      {/* El visor del libro: uno solo para toda la galería */}
+      <AnimatePresence>
+        {reading?.book && (
+          <PublicationReader
+            publication={{
+              title: reading.title,
+              pages: reading.book.pages,
+              pdf: reading.book.pdf,
+            }}
+            onClose={() => setReading(null)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   )
 }

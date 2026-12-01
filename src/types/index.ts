@@ -25,7 +25,10 @@ export interface Service {
   title: string
   description: string
 }
-
+export interface Book {
+  pages: string[]
+  pdf?: string
+}
 // Un ejemplo de cómo manejas un programa (para la galería de Diseño)
 export interface Example {
   id: number
@@ -39,16 +42,7 @@ export interface Example {
   youtube?: string // ID de un vídeo de YouTube (opcional)
   facebook?: string // enlace de la publicación de Facebook (opcional)
   poster?: string // tu propia portada para vídeos de YouTube, Facebook o propios (opcional)
-}
-
-// Un documento para leer en la web (brandbook, manual…)
-export interface Publication {
-  id: number
-  title: string
-  description: string // una frase para la tarjeta
-  pages: string[] // una imagen por página, en orden
-  cover?: string // portada (si no, se usa la primera página)
-  pdf?: string // ruta del PDF para el botón de descarga (opcional)
+  book?: Book
 }
 
 // La sección "Sobre mí": tu foto y un manifiesto en frases cortas

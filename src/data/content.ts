@@ -11,6 +11,11 @@ import type {
 // Añade la ruta base de la web (en local "/", publicada "/Portfolio/").
 // Las rutas se escriben SIN barra inicial: asset('projects/foto.png')
 const asset = (path: string): string => `${import.meta.env.BASE_URL}${path}`
+// Convierte una carpeta + nº de páginas en la lista page-01.jpg … page-NN.jpg
+const pageFiles = (folder: string, count: number, ext = 'jpg'): string[] =>
+  Array.from({ length: count }, (_, index) =>
+    asset(`${folder}/page-${String(index + 1).padStart(2, '0')}.${ext}`),
+  )
 
 export const profile: Profile = {
   name: 'Marta Patrón',
@@ -107,7 +112,7 @@ export const about: About = {
   lines: [
     'Diseñadora multimedia.',
     'Programo lo que diseño.',
-    'Fotografío lo que no cabe en palabras.',
+    'Fotografío lo que me inspira.',
   ],
 }
 
@@ -127,13 +132,24 @@ export const tools: Tool[] = [
 ]
 
 export const examples: Example[] = [
+  // Libro de marca
+  {
+    id: 9,
+    title: 'Escena Sur',
+    tool: 'Adobe InDesign',
+    caption: 'Manual de marca de un medio cultural',
+    aspect: 'auto',
+    book: {
+      pages: pageFiles('publications/escena-sur', 26),
+    },
+  },
   // Vídeos
   {
     id: 1,
     title: 'Granada 2031',
     tool: 'Adobe Premiere',
     caption:
-      'Para el diario Granada Hoy (Grupo Joly) · Montaje en vertical con motivo de la elección de Granada como caoital de la cultura para 2031.',
+      'Para el diario Granada Hoy (Grupo Joly) · Montaje en vertical con motivo de la elección de Granada como capital de la cultura para 2031.',
     media: asset('examples/vertical-diario.mp4'),
     sound: true,
     poster: asset('examples/fotograma-1.png'),
@@ -145,6 +161,40 @@ export const examples: Example[] = [
     tool: 'Adobe Premiere',
     caption: 'Reencuadre a formato 9:16',
     youtube: 'IM6OO3m1ks4',
+  },
+  // Illustrator
+  {
+    id: 6,
+    title: 'Logo en tote bag',
+    tool: 'Adobe Illustrator',
+    caption: 'Mockup de logotipo sobre tote bag',
+    media: asset('examples/mockup-tote.jpg'),
+    aspect: 'wide',
+  },
+  {
+    id: 7,
+    title: 'MStudio',
+    tool: 'Adobe Illustrator',
+    caption: 'Logotipo de marca',
+    media: asset('examples/logo-mstudio.png'),
+    aspect: 'video',
+    fit: 'contain',
+  },
+  {
+    id: 8,
+    title: 'El Meridiano',
+    tool: 'Adobe illustrator',
+    caption: 'Portada de revista semanal',
+    media: asset('examples/portada-el-meridiano.jpg'),
+    aspect: 'a4',
+  },
+{
+  id: 10,
+    title: 'Logo Camino de Santiago',
+    tool: 'Adobe Illustrator',
+    caption: 'Creación del logo del camino',
+    media: asset('examples/camino-de-santiago.png'),
+    aspect: 'wide',
   },
   // Photoshop
   {
@@ -170,31 +220,5 @@ export const examples: Example[] = [
     caption: 'Gráfico de resultado final de partido',
     media: asset('examples/resultado-betis-barca.jpg'),
     aspect: 'auto',
-  },
-  // InDesign
-  {
-    id: 6,
-    title: 'Logo en tote bag',
-    tool: 'Adobe InDesign',
-    caption: 'Mockup de logotipo sobre tote bag',
-    media: asset('examples/mockup-tote.jpg'),
-    aspect: 'wide',
-  },
-  {
-    id: 7,
-    title: 'MStudio',
-    tool: 'Adobe InDesign',
-    caption: 'Logotipo de marca',
-    media: asset('examples/logo-mstudio.png'),
-    aspect: 'video',
-    fit: 'contain',
-  },
-  {
-    id: 8,
-    title: 'El Meridiano',
-    tool: 'Adobe InDesign',
-    caption: 'Portada de revista semanal',
-    media: asset('examples/portada-el-meridiano.jpg'),
-    aspect: 'a4',
   },
 ]

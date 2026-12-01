@@ -3,6 +3,8 @@ import type { Example } from '../types'
 
 interface ExampleCardProps {
   example: Example
+  // Se llama al pulsar una pieza que es un libro (tiene "book")
+  onOpenBook?: (example: Example) => void
 }
 
 // La forma del recuadro según el "aspect" del ejemplo
@@ -20,12 +22,13 @@ const ASPECTS: Record<NonNullable<Example['aspect']>, string> = {
 const facebookSrc = (url: string): string =>
   `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false&width=560&t=0`
 
-function ExampleCard({ example }: ExampleCardProps) {
+function ExampleCard({ example, onOpenBook }: ExampleCardProps) {
   // La "memoria" de la tarjeta: ¿ha fallado el archivo? ¿se ha pulsado play?
   const [failed, setFailed] = useState(false)
   const [playing, setPlaying] = useState(false)
 
-  const media = example.media ?? ''
+  // Si es un libro y no tiene imagen propia, la portada es su primera página
+  const media = example.media ?? example.book?.pages[0] ?? ''
   // Si termina en .mp4 o .webm es un vídeo propio; si no, una imagen
   const isVideo = /\.(mp4|webm)$/i.test(media)
 
@@ -151,7 +154,30 @@ function ExampleCard({ example }: ExampleCardProps) {
       )
     }
 
-    // 4. Vídeo propio: con sonido y controles, o bucle mudo
+    // 4. Libro: portada con pastilla; al pulsar se abre el visor
+    if (example.book) {
+      return (
+        <button
+          type="button"
+          onClick={() => onOpenBook?.(example)}
+          aria-label={`Abrir el libro: ${example.title}`}
+          className="relative block h-full w-full cursor-pointer"
+        >
+          <img
+            src={media}
+            alt={`Portada de ${example.title}`}
+            loading="lazy"
+            onError={() => setFailed(true)}
+            className={imageClass}
+          />
+          <span className="pointer-events-none absolute bottom-4 left-4 rounded-full bg-negro/85 px-3 py-1 text-xs font-bold uppercase text-crema transition-colors group-hover:bg-citronella group-hover:text-negro">
+            Libro · {example.book.pages.length} págs →
+          </span>
+        </button>
+      )
+    }
+
+    // 5. Vídeo propio: con sonido y controles, o bucle mudo
     if (isVideo) {
       return example.sound ? (
         <video
@@ -178,7 +204,7 @@ function ExampleCard({ example }: ExampleCardProps) {
       )
     }
 
-    // 5. Imagen o GIF
+    // 6. Imagen o GIF
     return (
       <img
         src={media}
