@@ -26,7 +26,7 @@ export const profile: Profile = {
   bio: 'Soy diseñadora multimedia y trabajo entre el diseño editorial, la fotografía y el desarrollo. Me gusta que cada pieza tenga sentido de principio a fin. Busco proyectos donde diseño y código vayan de la mano.',
   email: 'martaph96@mail.com',
   github: 'https://github.com/MartaPahu',
-  linkedin: '[https://linkedin.com/in/tu-usuario]',
+  linkedin: 'https://www.linkedin.com/in/marta-patron/',
 }
 
 // (Ya no se usa: el menú vive ahora en navigation.ts. Se puede borrar.)
@@ -110,10 +110,23 @@ export const services: Service[] = [
 
 export const about: About = {
   photo: asset('about/marta.png'),
+  // Las tres frases cortas que salen en la portada
   lines: [
     'Diseñadora multimedia.',
     'Programo lo que diseño.',
     'Fotografío lo que me inspira.',
+  ],
+  bio: 'Periodista de formación, diseñadora y desarrolladora en progreso. Curiosa y autodidacta, de las que no paran hasta que consiguen entender algo y hacer que funcione. La música y el cine suelen ser mi fuente de inspiración: de ahí salen el ritmo, el plano y el encuadre de lo que hago.',
+  quote: 'Una es más auténtica cuanto más se parece a lo que ha soñado de sí misma.',
+  quoteSource: 'La Agrado · Todo sobre mi madre',
+  // La ficha de datos rápidos
+  facts: [
+    { id: 1, label: 'Ciudad', value: 'Sevilla' },
+    {
+      id: 2,
+      label: 'Idiomas',
+      value: 'Español (nativo) · Inglés B2',
+    },
   ],
 }
 

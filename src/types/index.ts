@@ -44,11 +44,19 @@ export interface Example {
   poster?: string // tu propia portada para vídeos de YouTube, Facebook o propios (opcional)
   book?: Book
 }
-
+export interface Fact {
+  id: number
+  label: string
+  value: string
+}
 // La sección "Sobre mí": tu foto y un manifiesto en frases cortas
 export interface About {
   photo: string
   lines: string[]
+  bio: string
+  quote: string
+  quoteSource: string
+  facts: Fact[]
 }
 
 // Un programa que manejas (para la fila de logos)

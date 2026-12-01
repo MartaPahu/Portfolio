@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { about, profile, tools } from '../data/content'
 import AppBadge from './AppBadge'
 import Reveal from './Reveal'
@@ -29,7 +30,7 @@ function Intro() {
             </div>
           </Reveal>
 
-          {/* Saludo + bio */}
+          {/* Saludo + bio + botón */}
           <Reveal delay={0.15}>
             <h2 className="font-serif text-[clamp(4.5rem,12vw,9rem)] italic leading-none text-citronella">
               ¡Hola!
@@ -40,6 +41,18 @@ function Intro() {
             <p className="mt-6 max-w-xl text-base leading-relaxed text-crema/80">
               {profile.bio}
             </p>
+            <Link
+              to="/sobre-mi"
+              className="group mt-8 inline-flex items-center gap-3 rounded-full bg-citronella px-8 py-4 font-display text-sm uppercase text-negro transition-transform hover:scale-105"
+            >
+              Más sobre mí
+              <span
+                aria-hidden="true"
+                className="text-xl transition-transform group-hover:translate-x-1"
+              >
+                →
+              </span>
+            </Link>
           </Reveal>
         </div>
 

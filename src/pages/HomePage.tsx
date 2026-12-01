@@ -1,4 +1,3 @@
-import About from '../components/About'
 import Disciplines from '../components/Disciplines'
 import Hero from '../components/Hero'
 import Intro from '../components/Intro'
@@ -11,7 +10,6 @@ function HomePage() {
       <Intro />
       <Disciplines />
       <Projects />
-      <About />
     </>
   )
 }
