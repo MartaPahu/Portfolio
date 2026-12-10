@@ -3,10 +3,11 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import About from './components/About'
 import Layout from './components/Layout'
 import CategoryPage from './pages/CategoryPage'
+import CodePage from './pages/CodePage'
 import DesignPage from './pages/DesignPage'
 import HomePage from './pages/HomePage'
 import NotFoundPage from './pages/NotFoundPage'
-import ProjectsPage from './pages/ProjectsPage' 
+import ProjectsPage from './pages/ProjectsPage'
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
           <Route element={<Layout />}>
             <Route index element={<HomePage />} />
             <Route path="proyectos" element={<ProjectsPage />} />
+            <Route path="proyectos/codigo" element={<CodePage />} />
             <Route path="proyectos/diseno" element={<DesignPage />} />
             <Route path="proyectos/:slug" element={<CategoryPage />} />
             <Route path="sobre-mi" element={<About />} />

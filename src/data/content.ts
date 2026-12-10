@@ -1,5 +1,6 @@
 import type {
   About,
+  CodeProject,
   Example,
   NavLink,
   Profile,
@@ -282,5 +283,46 @@ export const courses: Study[] = [
     title: 'Marketing Digital: Diseño Web, Herramientas, Estrategias y Gestión',
     center: 'Adams formación',
     years: '2026',
+  },
+]
+
+export const codeProjects: CodeProject[] = [
+  {
+    id: 1,
+    title: 'Videoclub',
+    summary:
+      'Recomienda una película dirigida por una mujer según tu estado de ánimo.',
+    role: 'Desarrollo full stack',
+    stack: ['Python', 'Flask', 'MySQL', 'TMDb API', 'YouTube API'],
+    repo: 'https://github.com/MartaPahu/videoclub_app',
+    demo: 'https://videoclubapp-production.up.railway.app/',
+  },
+  {
+    id: 2,
+    title: 'Plataforma de formación',
+    summary:
+      'Módulo de ejercicios de una plataforma de formación: quiz, laboratorios guiados y retos CTF (Capture The Flag, pruebas de seguridad).',
+    role: 'Prácticas en equipo de unas 8 personas',
+    stack: ['React', '.NET Core', 'SQL Server'],
+    note: 'Código privado · prácticas en empresa',
+  },
+  {
+    id: 3,
+    title: 'Este portfolio',
+    summary:
+      'Web personal con galería filtrable, visor de libro y animaciones.',
+    role: 'Diseño y desarrollo completos',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Motion', 'Vite'],
+    repo: 'https://github.com/MartaPahu/Portfolio',
+    demo: 'https://martapahu.github.io/Portfolio/',
+  },
+  {
+    id: 4,
+    title: 'Escena Sur',
+    summary:
+      'Web del medio cultural Escena Sur, montada en WordPress con php.',
+    role: 'Identidad de marca y desarrollo web',
+    stack: ['WordPress'],
+    note: 'Web en desarrollo',
   },
 ]

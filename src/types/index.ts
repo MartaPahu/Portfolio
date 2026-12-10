@@ -101,3 +101,13 @@ export interface Study {
   status?: 'en curso'
   url?: string
 }
+export interface CodeProject {
+  id: number
+  title: string
+  summary: string // qué hace, en una frase
+  role: string // tu parte
+  stack: string[]
+  repo?: string // enlace al código
+  demo?: string // enlace a la web en vivo
+  note?: string // etiqueta extra, por ejemplo "Código privado"
+}
