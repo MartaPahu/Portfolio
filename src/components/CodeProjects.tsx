@@ -5,7 +5,7 @@ function CodeProjects() {
   return (
     <div>
       <p className="font-serif text-2xl italic md:text-3xl">
-        Proyectos que funcionan.
+        Proyectos que he realizado.
       </p>
 
       <div className="mt-10 flex flex-col gap-6">

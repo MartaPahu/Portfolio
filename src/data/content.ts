@@ -308,7 +308,7 @@ export const codeProjects: CodeProject[] = [
   },
   {
     id: 3,
-    title: 'Este portfolio',
+    title: 'Marta Patrón Portfolio',
     summary:
       'Web personal con galería filtrable, visor de libro y animaciones.',
     role: 'Diseño y desarrollo completos',
@@ -324,5 +324,6 @@ export const codeProjects: CodeProject[] = [
     role: 'Identidad de marca y desarrollo web',
     stack: ['WordPress'],
     note: 'Web en desarrollo',
+    demo: 'https://escenasur.site.je/',
   },
 ]
