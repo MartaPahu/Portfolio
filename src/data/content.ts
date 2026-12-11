@@ -322,7 +322,7 @@ export const codeProjects: CodeProject[] = [
     summary:
       'Web del medio cultural Escena Sur, montada en WordPress con php.',
     role: 'Identidad de marca y desarrollo web',
-    stack: ['WordPress'],
+    stack: ['WordPress', 'PHP', 'HTML'],
     note: 'Web en desarrollo',
     demo: 'https://escenasur.site.je/',
   },
